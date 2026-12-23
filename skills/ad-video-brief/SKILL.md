@@ -1,6 +1,6 @@
 ---
 name: ad-video-brief
-description: Use when a marketer, founder, or agency wants to turn a raw product idea into a production-ready brief for an ad video, commercial, promo, Reels/Shorts, or brand film — including hook, script structure, format choice (live/3D/AI/hybrid), and rough budget range.
+description: Бриф на рекламный ролик, маркетинг и реклама (скилл создания видео) / Advertising video brief & commercial concept skill — turn a raw product idea into a production-ready brief, 3-second hooks, script structure, format choice (live/3D/AI/hybrid), and rough budget range.
 ---
 
 # Создание рекламного ролика: от идеи до брифа

@@ -1,6 +1,6 @@
 ---
 name: audio-loudnorm
-description: Use when preparing an ad video, commercial, Reel/Short, YouTube video, podcast clip, or broadcast master and you need consistent two-pass audio loudness normalization via ffmpeg loudnorm (-14 LUFS web, -16 LUFS podcast, -23 LUFS TV/broadcast).
+description: Нормализатор громкости для рекламы, Reels и видео (LUFS) / Audio loudness normalization skill — two-pass ffmpeg loudnorm (-14 LUFS web/YouTube/Telegram, -16 LUFS podcast, -23 LUFS TV/broadcast) without re-encoding video.
 ---
 
 # Нормализатор громкости видео и рекламы (LUFS)

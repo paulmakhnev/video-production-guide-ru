@@ -1,6 +1,6 @@
 ---
 name: ai-video-qc
-description: Use when reviewing a video asset for signs of AI generation, missing camera metadata, C2PA/generative tags, unusual frame rates/resolutions, or visual AI artifacts before releasing a commercial, campaign, or news clip.
+description: Детектор и QC-проверка AI-видео для рекламы и СМИ / AI video detection heuristics & QC skill — inspect metadata, C2PA/generator tags, frame rate, aspect ratio, audio stream, and visual AI artifacts before commercial release.
 ---
 
 # Детектор и QC-проверка AI-видео (честная эвристика)

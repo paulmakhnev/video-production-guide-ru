@@ -1,6 +1,6 @@
 ---
 name: video-resize
-description: Use when adapting a commercial, promo, or social video between aspect ratios (16:9, 9:16 Reels/Shorts/TikTok, 4:5 Instagram/VK feed, 1:1 square, 21:9 ultrawide) using either center crop or blurred background fill, ready for web with H.264, yuv420p, and +faststart.
+description: Ресайз и адаптация рекламных роликов под площадки (9:16, 16:9, 4:5, 1:1, 21:9) / Video resize & aspect-ratio adaptation skill for Reels, Shorts, VK Clips, YouTube, and promo banners using center crop or blurred background fill via ffmpeg.
 ---
 
 # Ресайз и адаптация рекламных роликов под площадки
