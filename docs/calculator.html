@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Калькулятор стоимости видеопродакшна — SQBR</title>
+  <meta name="description" content="Бесплатный онлайн-калькулятор примерной сметы на рекламный ролик, 3D/VFX, AI-видео или гибрид. Выгрузка расчёта для Excel и шаблон estimate.xlsx.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://paulmakhnev.github.io/video-production-guide-ru/calculator.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#101010;--surface:#161619;--surface-2:#1e1e24;--ink:#f5f5f7;
+      --muted:rgba(255,255,255,.65);--line:rgba(255,255,255,.12);--pink:#ff4396;
+    }
+    *{box-sizing:border-box;margin:0}
+    body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,select,input{font:inherit;color:inherit}
+
+    header{position:sticky;top:0;z-index:20;background:rgba(16,16,16,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1180px;margin:0 auto;padding:14px 5vw;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:10px;font:700 14px/1 Unbounded,sans-serif;letter-spacing:-.03em}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+    .nav-right{display:flex;align-items:center;gap:16px;font-size:13px}
+    .nav-right a:hover{color:var(--pink)}
+    .nav-cta{padding:9px 18px;border-radius:99px;background:#fff;color:#101010;font-weight:600;white-space:nowrap}
+    .nav-cta:hover{background:var(--pink);color:#101010}
+
+    main{max-width:1180px;margin:0 auto;padding:clamp(36px,5vw,72px) 5vw clamp(64px,8vw,112px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+    .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
+    h1{font:700 clamp(28px,4.5vw,56px)/1.05 Unbounded,sans-serif;letter-spacing:-.04em;color:#fff;margin-bottom:14px}
+    .lead{max-width:60ch;color:var(--muted);font-size:clamp(15px,1.25vw,18px);margin-bottom:clamp(28px,4vw,44px)}
+
+    .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);gap:24px;align-items:start}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.8vw,32px)}
+    .group{margin-bottom:22px}
+    .group:last-child{margin-bottom:0}
+    .label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px}
+    .label{font-size:13px;font-weight:600;color:#fff;letter-spacing:.01em}
+    .val{font:600 13px/1 Unbounded,sans-serif;color:var(--pink)}
+
+    .pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+    .pill{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:13px;font-weight:500;cursor:pointer;text-align:center;transition:all .18s ease}
+    .pill:hover{border-color:rgba(255,67,150,.6)}
+    .pill[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#101010;font-weight:600}
+
+    input[type="range"]{width:100%;accent-color:var(--pink);cursor:pointer;height:6px}
+    select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:14px;cursor:pointer}
+    select:focus,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+    /* Result card */
+    .result{position:sticky;top:84px;background:linear-gradient(160deg,#1b171d 0%,#141417 100%);border:1px solid rgba(255,67,150,.35)}
+    .res-kicker{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
+    .res-total{font:700 clamp(24px,2.8vw,34px)/1.12 Unbounded,sans-serif;letter-spacing:-.035em;color:#fff;margin-bottom:6px}
+    .res-meta{font-size:13px;color:var(--muted);margin-bottom:22px}
+
+    .breakdown{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:20px}
+    .brow{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+    .brow span:first-child{color:var(--muted)}
+    .brow strong{font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+
+    .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 20px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;border:0;transition:all .2s ease}
+    .btn+.btn{margin-top:10px}
+    .btn-pink{background:var(--pink);color:#101010}
+    .btn-pink:hover{background:#fff}
+    .btn-white{background:#fff;color:#101010}
+    .btn-white:hover{background:var(--pink)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.22);color:#fff}
+    .btn-ghost:hover{border-color:var(--pink);color:var(--pink)}
+
+    .disclaimer{margin-top:16px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.45)}
+
+    @media(max-width:880px){
+      .layout{grid-template-columns:1fr}
+      .result{position:static}
+      .grid-2{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .nav-right a:not(.nav-cta){display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="./"><span class="dot"></span>SQBR Guide</a>
+      <div class="nav-right">
+        <a href="./">← К справочнику</a>
+        <a href="https://sqbr.ru/blog/">Блог SQBR</a>
+        <a class="nav-cta" href="https://sqbr.ru/#contact">Точная смета ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Ориентиры рынка РФ · Обновлено 23.12.2026 (сезон 2027)</div>
+    <h1>Калькулятор сметы ролика</h1>
+    <p class="lead">Быстрая вилка бюджета для предварительного планирования. Не является публичной офертой — финальная смета всегда считается под сценарий.</p>
+
+    <div class="layout">
+      <section class="panel" aria-label="Параметры ролика">
+        <div class="group">
+          <div class="label-row"><span class="label">Формат производства</span></div>
+          <div class="pills" role="group" aria-label="Формат">
+            <button type="button" class="pill" data-fmt="live" aria-pressed="true">Живая съёмка</button>
+            <button type="button" class="pill" data-fmt="hybrid" aria-pressed="false">Гибрид</button>
+            <button type="button" class="pill" data-fmt="cgi" aria-pressed="false">3D / VFX</button>
+            <button type="button" class="pill" data-fmt="ai" aria-pressed="false">AI-видео</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="label-row"><span class="label">Хронометраж основного ролика</span><span class="val" id="v-dur">30 сек</span></div>
+          <input type="range" id="dur" min="10" max="180" step="5" value="30">
+        </div>
+
+        <div class="grid-2">
+          <div class="group">
+            <div class="label-row"><span class="label">Съёмочные смены</span><span class="val" id="v-days">1</span></div>
+            <input type="range" id="days" min="0" max="5" step="1" value="1">
+          </div>
+          <div class="group">
+            <div class="label-row"><span class="label">Локации</span><span class="val" id="v-locs">1</span></div>
+            <input type="range" id="locs" min="1" max="5" step="1" value="1">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="group">
+            <div class="label-row"><span class="label">Актёры / герои в кадре</span><span class="val" id="v-actors">2</span></div>
+            <input type="range" id="actors" min="0" max="8" step="1" value="2">
+          </div>
+          <div class="group">
+            <div class="label-row"><span class="label">Адаптации (9:16, 6/15 сек, титры)</span><span class="val" id="v-cuts">2</span></div>
+            <input type="range" id="cuts" min="0" max="6" step="1" value="2">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="group">
+            <div class="label-row"><span class="label">Графика и VFX</span></div>
+            <select id="gfx">
+              <option value="none">Без графики (только титры)</option>
+              <option value="basic" selected>Базовая 2D / клинап</option>
+              <option value="cgi">3D / VFX-шоты</option>
+              <option value="heavy">Тяжёлый CGI / симуляции</option>
+            </select>
+          </div>
+          <div class="group">
+            <div class="label-row"><span class="label">Права и площадки</span></div>
+            <select id="rights">
+              <option value="web" selected>Веб / соцсети (1 год)</option>
+              <option value="wide">Веб + наружка / форумы</option>
+              <option value="tv">ТВ / федеральная кампания</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="label-row"><span class="label">Сроки запуска</span></div>
+          <div class="pills" role="group" aria-label="Срочность">
+            <button type="button" class="pill" data-rush="1" aria-pressed="true">Стандарт (3–5 нед.)</button>
+            <button type="button" class="pill" data-rush="1.25" aria-pressed="false">Срочно (×1.25)</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel result" aria-live="polite">
+        <div class="res-kicker">Ориентировочная вилка</div>
+        <div class="res-total" id="res-range">—</div>
+        <div class="res-meta" id="res-time">Оценка срока: —</div>
+
+        <div class="breakdown">
+          <div class="brow"><span>1. Препродакшн</span><strong id="b-pre">—</strong></div>
+          <div class="brow"><span>2. Продакшн / генерация</span><strong id="b-prod">—</strong></div>
+          <div class="brow"><span>3. Пост, графика и адаптации</span><strong id="b-post">—</strong></div>
+          <div class="brow"><span>4. Права, лицензии и резерв</span><strong id="b-rights">—</strong></div>
+        </div>
+
+        <button type="button" class="btn btn-pink" id="dl-csv">Скачать расчёт (CSV для Excel)</button>
+        <a class="btn btn-ghost" href="./estimate.xlsx" download>Скачать шаблон estimate.xlsx</a>
+        <a class="btn btn-white" href="https://sqbr.ru/#contact">Получить точную смету SQBR ↗</a>
+
+        <p class="disclaimer">Цены ориентировочные для рынка Москвы / РФ без учёта НДС. Внутренние согласования, командировки, спецтехника и выкуп прав сверх базового пакета считаются отдельно.</p>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      let fmt = 'live';
+      let rush = 1;
+      let lastCalc = {};
+
+      const fmtMoney = n => Math.round(n / 1000).toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' 000 ₽';
+      const el = id => document.getElementById(id);
+
+      document.querySelectorAll('[data-fmt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fmt = btn.dataset.fmt;
+          document.querySelectorAll('[data-fmt]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          if (fmt === 'ai' || fmt === 'cgi') {
+            el('days').value = 0;
+            el('actors').value = 0;
+            if (fmt === 'cgi') el('gfx').value = 'cgi';
+          } else {
+            if (Number(el('days').value) === 0) el('days').value = 1;
+            if (fmt === 'hybrid' && el('gfx').value === 'none') el('gfx').value = 'basic';
+          }
+          calc();
+        });
+      });
+
+      document.querySelectorAll('[data-rush]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          rush = Number(btn.dataset.rush);
+          document.querySelectorAll('[data-rush]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          calc();
+        });
+      });
+
+      ['dur', 'days', 'locs', 'actors', 'cuts', 'gfx', 'rights'].forEach(id => {
+        el(id).addEventListener('input', calc);
+        el(id).addEventListener('change', calc);
+      });
+
+      function calc() {
+        const dur = Number(el('dur').value);
+        const days = Number(el('days').value);
+        const locs = Number(el('locs').value);
+        const actors = Number(el('actors').value);
+        const cuts = Number(el('cuts').value);
+        const gfx = el('gfx').value;
+        const rights = el('rights').value;
+
+        el('v-dur').textContent = dur + ' сек';
+        el('v-days').textContent = days;
+        el('v-locs').textContent = locs;
+        el('v-actors').textContent = actors;
+        el('v-cuts').textContent = cuts;
+
+        // 1. Preproduction
+        let pre = fmt === 'ai' ? 65000 : 140000;
+        pre += (dur > 30 ? Math.ceil((dur - 30) / 30) * 25000 : 0);
+        pre += days * 25000;
+        if (fmt === 'cgi') pre += 50000;
+
+        // 2. Production / Generation
+        let prod = 0;
+        if (days > 0) {
+          prod += days * 290000; // crew + camera/light + transport baseline
+          prod += Math.max(0, locs - 1) * 45000;
+          prod += actors * 25000 * days;
+        }
+        if (fmt === 'ai') {
+          prod += 80000 + Math.ceil(dur / 15) * 45000;
+        } else if (fmt === 'cgi') {
+          prod += 180000 + Math.ceil(dur / 15) * 90000;
+        } else if (fmt === 'hybrid') {
+          prod += 90000;
+        }
+
+        // 3. Post & GFX
+        const gfxCost = { none: 0, basic: 55000, cgi: 190000, heavy: 480000 }[gfx];
+        let post = 75000 + Math.ceil(dur / 30) * 30000 + gfxCost + cuts * 15000;
+
+        // 4. Rights & Contingency
+        let rightsCost = 20000; // music + fonts baseline
+        const buyoutMult = { web: 20000, wide: 45000, tv: 110000 }[rights];
+        rightsCost += actors * buyoutMult;
+        if (rights === 'tv') rightsCost += 60000; // extended music/broadcast
+
+        const direct = (pre + prod + post + rightsCost) * rush;
+        const contingency = Math.round(direct * 0.12);
+        const total = direct + contingency;
+        const low = total * 0.9;
+        const high = total * 1.2;
+
+        // Timeline estimate
+        let weeks = fmt === 'ai' ? '1–2 недели' : fmt === 'cgi' ? '4–7 недель' : (days >= 3 ? '5–8 недель' : '3–5 недель');
+        if (rush > 1) weeks = 'ускоренный график (по согласованию)';
+
+        el('b-pre').textContent = fmtMoney(pre * rush);
+        el('b-prod').textContent = fmtMoney(prod * rush);
+        el('b-post').textContent = fmtMoney(post * rush);
+        el('b-rights').textContent = fmtMoney(rightsCost * rush + contingency);
+        el('res-range').textContent = `${fmtMoney(low)} — ${fmtMoney(high)}`;
+        el('res-time').textContent = `Оценка срока: ${weeks}`;
+
+        lastCalc = {
+          fmt, dur, days, locs, actors, cuts, gfx, rights, rush,
+          pre: Math.round(pre * rush),
+          prod: Math.round(prod * rush),
+          post: Math.round(post * rush),
+          rights: Math.round(rightsCost * rush + contingency),
+          low: Math.round(low),
+          high: Math.round(high)
+        };
+      }
+
+      el('dl-csv').addEventListener('click', () => {
+        const c = lastCalc;
+        const rows = [
+          ['Расчёт сметы видеоролика (ориентир, SQBR — sqbr.ru)', ''],
+          ['Дата расчёта', new Date().toLocaleDateString('ru-RU')],
+          ['Формат', c.fmt],
+          ['Хронометраж (сек)', c.dur],
+          ['Съёмочных смен', c.days],
+          ['Локаций', c.locs],
+          ['Актёров', c.actors],
+          ['Адаптаций', c.cuts],
+          ['Графика / VFX', c.gfx],
+          ['Права', c.rights],
+          ['Коэффициент срочности', c.rush],
+          ['', ''],
+          ['Блок', 'Сумма (₽)'],
+          ['1. Препродакшн', c.pre],
+          ['2. Продакшн / генерация', c.prod],
+          ['3. Пост, графика и адаптации', c.post],
+          ['4. Права, лицензии и резерв', c.rights],
+          ['Итого (нижняя граница)', c.low],
+          ['Итого (верхняя граница)', c.high],
+        ];
+        const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'sqbr-video-estimate.csv';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      calc();
+    })();
+  </script>
+</body>
+</html>
