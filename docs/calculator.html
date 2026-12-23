@@ -3,339 +3,672 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Калькулятор стоимости видеопродакшна — SQBR</title>
-  <meta name="description" content="Бесплатный онлайн-калькулятор примерной сметы на рекламный ролик, 3D/VFX, AI-видео или гибрид. Выгрузка расчёта для Excel и шаблон estimate.xlsx.">
-  <meta name="robots" content="index, follow">
+  <title>Калькулятор стоимости видеоролика, AI и VFX — SQBR</title>
+  <meta name="description" content="Онлайн-калькулятор сметы рекламного ролика, AI-видео, CGI/VFX и съёмки: хронометраж, подготовка, AI-ретушь, постпродакшн, звук, авторские права и налог. Выгрузка в Excel и PDF.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://paulmakhnev.github.io/video-production-guide-ru/calculator.html">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://paulmakhnev.github.io/video-production-guide-ru/calculator.html">
+  <meta property="og:title" content="Калькулятор стоимости видеоролика, AI и VFX — SQBR">
+  <meta property="og:description" content="Соберите предварительную смету ролика по статьям: подготовка, съёмка, AI-ретушь, пост, звук, права и налог. Экспорт в Excel и PDF.">
+  <meta property="og:image" content="https://sqbr.ru/assets/og-image.jpg">
+  <link rel="icon" href="https://sqbr.ru/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="https://sqbr.ru/favicon-120x120.png" sizes="120x120" type="image/png">
+  <link rel="stylesheet" href="https://sqbr.ru/assets/fonts.css">
+  <link rel="stylesheet" href="https://sqbr.ru/assets/case-header.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Калькулятор стоимости видеоролика и AI-проекта SQBR",
+        "url": "https://paulmakhnev.github.io/video-production-guide-ru/calculator.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ru",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+        "publisher": { "@id": "https://sqbr.ru/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "SQBR", "item": "https://sqbr.ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Статьи", "item": "https://sqbr.ru/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Калькулятор сметы", "item": "https://sqbr.ru/calculator.html" }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root{
-      --bg:#101010;--surface:#161619;--surface-2:#1e1e24;--ink:#f5f5f7;
-      --muted:rgba(255,255,255,.65);--line:rgba(255,255,255,.12);--pink:#ff4396;
+      --bg:#101010;
+      --card:#17171a;
+      --card-2:#202025;
+      --ink:#f5f5f7;
+      --muted:rgba(255,255,255,.58);
+      --line:rgba(255,255,255,.1);
+      --pink:#ff4396;
+      --pink-soft:rgba(255,67,150,.15);
     }
     *{box-sizing:border-box;margin:0}
-    body{background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    html,body{background:var(--bg);color:var(--ink);font-family:"Neue Haas Grotesk",Arial,sans-serif;-webkit-font-smoothing:antialiased}
     a{color:inherit;text-decoration:none}
-    button,select,input{font:inherit;color:inherit}
+    button,input,select{font:inherit;color:inherit}
 
-    header{position:sticky;top:0;z-index:20;background:rgba(16,16,16,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
-    .nav{max-width:1180px;margin:0 auto;padding:14px 5vw;display:flex;align-items:center;justify-content:space-between;gap:14px}
-    .brand{display:flex;align-items:center;gap:10px;font:700 14px/1 Unbounded,sans-serif;letter-spacing:-.03em}
-    .dot{width:8px;height:8px;border-radius:50%;background:var(--pink)}
-    .nav-right{display:flex;align-items:center;gap:16px;font-size:13px}
-    .nav-right a:hover{color:var(--pink)}
-    .nav-cta{padding:9px 18px;border-radius:99px;background:#fff;color:#101010;font-weight:600;white-space:nowrap}
-    .nav-cta:hover{background:var(--pink);color:#101010}
+    .calc-wrap{max-width:1260px;margin:0 auto;padding:clamp(36px,4.5vw,68px) 5vw clamp(72px,8vw,120px)}
+    .calc-head{margin-bottom:clamp(26px,3.2vw,42px)}
+    .calc-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+    .calc-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
+    .calc-head h1{font:700 clamp(30px,4.6vw,62px)/1.03 Unbounded,"Neue Haas Grotesk",Arial,sans-serif;letter-spacing:-.04em;color:#fff;margin-bottom:12px}
+    .calc-head p{max-width:62ch;font-size:clamp(15px,1.25vw,18px);line-height:1.48;color:rgba(255,255,255,.72)}
 
-    main{max-width:1180px;margin:0 auto;padding:clamp(36px,5vw,72px) 5vw clamp(64px,8vw,112px)}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-    .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
-    h1{font:700 clamp(28px,4.5vw,56px)/1.05 Unbounded,sans-serif;letter-spacing:-.04em;color:#fff;margin-bottom:14px}
-    .lead{max-width:60ch;color:var(--muted);font-size:clamp(15px,1.25vw,18px);margin-bottom:clamp(28px,4vw,44px)}
+    .calc-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+    .calc-col{display:grid;gap:18px;min-width:0}
 
-    .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);gap:24px;align-items:start}
-    .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.8vw,32px)}
-    .group{margin-bottom:22px}
-    .group:last-child{margin-bottom:0}
-    .label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px}
-    .label{font-size:13px;font-weight:600;color:#fff;letter-spacing:.01em}
-    .val{font:600 13px/1 Unbounded,sans-serif;color:var(--pink)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.4vw,28px)}
+    .card-title{font:600 18px/1.2 Unbounded,"Neue Haas Grotesk",Arial,sans-serif;letter-spacing:-.025em;color:#fff;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .card-sub{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 
-    .pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-    .pill{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:13px;font-weight:500;cursor:pointer;text-align:center;transition:all .18s ease}
-    .pill:hover{border-color:rgba(255,67,150,.6)}
+    .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+    .mini-box{background:var(--card-2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+    .mini-label{font-size:12px;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+    .mini-label strong{color:var(--pink);font-variant-numeric:tabular-nums}
+
+    .pills{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{padding:9px 15px;border-radius:99px;background:#26262c;border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:500;color:rgba(255,255,255,.82);cursor:pointer;transition:all .16s ease}
+    .pill:hover{border-color:rgba(255,67,150,.55);color:#fff}
     .pill[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#101010;font-weight:600}
 
-    input[type="range"]{width:100%;accent-color:var(--pink);cursor:pointer;height:6px}
-    select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:14px;cursor:pointer}
-    select:focus,button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+    .cur-pills .pill{padding:8px 14px;font-weight:600;min-width:44px;text-align:center}
 
-    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    input[type="range"]{width:100%;accent-color:var(--pink);cursor:pointer;height:5px}
 
-    /* Result card */
-    .result{position:sticky;top:84px;background:linear-gradient(160deg,#1b171d 0%,#141417 100%);border:1px solid rgba(255,67,150,.35)}
-    .res-kicker{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
-    .res-total{font:700 clamp(24px,2.8vw,34px)/1.12 Unbounded,sans-serif;letter-spacing:-.035em;color:#fff;margin-bottom:6px}
-    .res-meta{font-size:13px;color:var(--muted);margin-bottom:22px}
+    /* Duration bar */
+    .dur-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 8px}
+    .dur-val{font:600 16px/1 Unbounded,"Neue Haas Grotesk",Arial,sans-serif;color:var(--pink)}
+    .dur-meta{font-size:13px;color:var(--muted)}
 
-    .breakdown{display:grid;gap:10px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:20px}
-    .brow{display:flex;justify-content:space-between;gap:12px;font-size:14px}
-    .brow span:first-child{color:var(--muted)}
-    .brow strong{font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+    /* Check rows */
+    .opt-list{display:grid;gap:4px}
+    .opt{
+      display:grid;
+      grid-template-columns:24px minmax(0,1fr) auto;
+      gap:12px;
+      align-items:center;
+      padding:11px 12px;
+      margin-inline:-12px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:background-color .15s ease;
+    }
+    .opt:hover{background:rgba(255,255,255,.04)}
+    .opt input[type="checkbox"],
+    .opt input[type="radio"]{
+      appearance:none;-webkit-appearance:none;
+      width:20px;height:20px;border:1.5px solid rgba(255,255,255,.32);background:transparent;
+      cursor:pointer;display:grid;place-items:center;transition:all .15s ease;margin:0;
+    }
+    .opt input[type="checkbox"]{border-radius:6px}
+    .opt input[type="radio"]{border-radius:50%}
+    .opt input:checked{background:var(--pink);border-color:var(--pink)}
+    .opt input[type="checkbox"]:checked::after{
+      content:"";width:10px;height:6px;border-left:2px solid #101010;border-bottom:2px solid #101010;transform:rotate(-45deg) translate(1px,-1px);
+    }
+    .opt input[type="radio"]:checked::after{
+      content:"";width:8px;height:8px;border-radius:50%;background:#101010;
+    }
+    .opt-name{font-size:14.5px;font-weight:500;color:rgba(255,255,255,.92);line-height:1.3}
+    .opt-price{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+    .opt-price strong{color:#fff;font-weight:600}
+    .opt-qty{display:flex;align-items:center;gap:6px}
+    .qty-btn{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card-2);color:#fff;font-size:15px;cursor:pointer;display:grid;place-items:center}
+    .qty-btn:hover{border-color:var(--pink);color:var(--pink)}
+    .qty-val{min-width:24px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 
-    .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 20px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;border:0;transition:all .2s ease}
+    .opt-free{font-size:12.5px;color:var(--pink);font-weight:600}
+
+    /* Sticky summary */
+    .summary{position:sticky;top:calc(var(--case-bar,74px) + 18px);background:var(--card);border:1px solid rgba(255,67,150,.3);border-radius:18px;padding:24px}
+    .sum-kicker{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px}
+    .sum-total{font:700 clamp(26px,2.4vw,34px)/1.1 Unbounded,"Neue Haas Grotesk",Arial,sans-serif;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums;margin-bottom:4px}
+    .sum-sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+    .sum-rows{display:grid;gap:9px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px;font-size:13.5px}
+    .sum-row{display:flex;justify-content:space-between;gap:10px}
+    .sum-row span{color:var(--muted)}
+    .sum-row strong{color:#fff;font-variant-numeric:tabular-nums;font-weight:500}
+
+    .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px 18px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;border:0;transition:all .18s ease}
     .btn+.btn{margin-top:10px}
     .btn-pink{background:var(--pink);color:#101010}
     .btn-pink:hover{background:#fff}
-    .btn-white{background:#fff;color:#101010}
+    .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .btn-dark{background:var(--card-2);border:1px solid var(--line);color:#fff}
+    .btn-dark:hover{border-color:var(--pink);color:var(--pink)}
+    .btn-white{background:#fff;color:#101010;margin-top:10px}
     .btn-white:hover{background:var(--pink)}
-    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.22);color:#fff}
-    .btn-ghost:hover{border-color:var(--pink);color:var(--pink)}
+    .sum-note{margin-top:14px;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.42)}
 
-    .disclaimer{margin-top:16px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.45)}
+    /* Modal */
+    dialog#estimate-modal{margin:auto;width:min(94vw,760px);max-height:86vh;background:#151518;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:0;overflow:hidden}
+    dialog#estimate-modal::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
+    .mod-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+    .mod-head h2{font:600 18px/1.2 Unbounded,"Neue Haas Grotesk",Arial,sans-serif;letter-spacing:-.025em}
+    .mod-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card-2);color:#fff;cursor:pointer;font-size:18px;line-height:1}
+    .mod-body{padding:20px 24px;overflow-y:auto;max-height:calc(86vh - 140px)}
+    .mod-table{width:100%;border-collapse:collapse;font-size:13.5px}
+    .mod-table th,.mod-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+    .mod-table th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .mod-table td:last-child,.mod-table th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .mod-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-top:1px solid var(--line);flex-wrap:wrap}
 
-    @media(max-width:880px){
-      .layout{grid-template-columns:1fr}
-      .result{position:static}
-      .grid-2{grid-template-columns:1fr}
+    .calc-footer{max-width:1260px;margin:0 auto;padding:24px 5vw 48px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
+    .calc-footer a:hover{color:var(--pink)}
+
+    @media(max-width:960px){
+      .calc-grid{grid-template-columns:1fr}
+      .summary{position:static}
     }
-    @media(max-width:600px){
-      .nav-right a:not(.nav-cta){display:none}
+    @media(max-width:640px){
+      .top-grid{grid-template-columns:1fr}
+      .opt{grid-template-columns:22px minmax(0,1fr)}
+      .opt-qty{grid-column:2;justify-self:start;margin-top:4px}
+    }
+    @media print{
+      header.case-header,.calc-col,.btn,.sum-note,.calc-footer{display:none!important}
+      body{background:#fff!important;color:#000!important}
+      .calc-wrap{padding:0}
+      .calc-grid{display:block}
+      .summary{position:static;border:1px solid #ccc;background:#fff;color:#000}
+      .sum-total,.sum-row strong{color:#000!important}
+      dialog#estimate-modal[open]{position:static;width:100%;max-height:none;border:0;background:#fff;color:#000}
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="nav">
-      <a class="brand" href="./"><span class="dot"></span>SQBR Guide</a>
-      <div class="nav-right">
-        <a href="./">← К справочнику</a>
-        <a href="https://sqbr.ru/blog/">Блог SQBR</a>
-        <a class="nav-cta" href="https://sqbr.ru/#contact">Точная смета ↗</a>
-      </div>
-    </div>
+  <header class="case-header">
+    <a href="./">←　Справочник</a>
+    <a href="https://sqbr.ru/" class="case-mark" aria-label="SQBR — главная">SQBR</a>
+    <a href="https://sqbr.ru/#contact">Обсудить проект　↗</a>
   </header>
 
-  <main>
-    <div class="eyebrow">Ориентиры рынка РФ · Обновлено 23.12.2026 (сезон 2027)</div>
-    <h1>Калькулятор сметы ролика</h1>
-    <p class="lead">Быстрая вилка бюджета для предварительного планирования. Не является публичной офертой — финальная смета всегда считается под сценарий.</p>
+  <main class="calc-wrap">
+    <div class="calc-head">
+      <span class="calc-eyebrow">Онлайн-инструмент SQBR · Сезон 2027</span>
+      <h1>Калькулятор сметы ролика</h1>
+      <p>Соберите предварительную смету для AI-видео, CGI/VFX или живой съёмки по отдельным статьям. Ориентиры не являются офертой — точный расчёт делаем под сценарий за 1–2 рабочих дня.</p>
+    </div>
 
-    <div class="layout">
-      <section class="panel" aria-label="Параметры ролика">
-        <div class="group">
-          <div class="label-row"><span class="label">Формат производства</span></div>
-          <div class="pills" role="group" aria-label="Формат">
-            <button type="button" class="pill" data-fmt="live" aria-pressed="true">Живая съёмка</button>
-            <button type="button" class="pill" data-fmt="hybrid" aria-pressed="false">Гибрид</button>
-            <button type="button" class="pill" data-fmt="cgi" aria-pressed="false">3D / VFX</button>
-            <button type="button" class="pill" data-fmt="ai" aria-pressed="false">AI-видео</button>
+    <div class="calc-grid">
+      <div class="calc-col">
+        <!-- Block 1: Project settings -->
+        <section class="card" aria-label="Параметры проекта">
+          <div class="card-title"><span>Параметры проекта</span></div>
+          <div class="top-grid">
+            <div class="mini-box">
+              <div class="mini-label">Валюта</div>
+              <div class="pills cur-pills" role="group" aria-label="Валюта">
+                <button type="button" class="pill" data-cur="RUB" aria-pressed="true">₽</button>
+                <button type="button" class="pill" data-cur="USD" aria-pressed="false">$</button>
+                <button type="button" class="pill" data-cur="EUR" aria-pressed="false">€</button>
+                <button type="button" class="pill" data-cur="KZT" aria-pressed="false">₸</button>
+              </div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-label"><span>Налоговая ставка</span><strong id="v-tax">0%</strong></div>
+              <input type="range" id="tax" min="0" max="22" step="1" value="0" aria-label="Налоговая ставка">
+            </div>
           </div>
+
+          <div class="mini-box" style="margin-bottom:16px">
+            <div class="mini-label">Тип ролика</div>
+            <div class="pills" role="group" aria-label="Тип ролика">
+              <button type="button" class="pill" data-type="Реклама" aria-pressed="true">Реклама</button>
+              <button type="button" class="pill" data-type="Музыкальный клип" aria-pressed="false">Музыкальный клип</button>
+              <button type="button" class="pill" data-type="Промо" aria-pressed="false">Промо</button>
+              <button type="button" class="pill" data-type="Reels" aria-pressed="false">Reels / Shorts</button>
+              <button type="button" class="pill" data-type="Корпоративный фильм" aria-pressed="false">Корпоративный фильм</button>
+              <button type="button" class="pill" data-type="Анимация" aria-pressed="false">Анимация</button>
+            </div>
+          </div>
+
+          <div class="top-grid" style="margin-bottom:0">
+            <div class="mini-box">
+              <div class="mini-label">Площадка размещения</div>
+              <div class="pills" role="group" aria-label="Площадка">
+                <button type="button" class="pill" data-plat="Интернет" aria-pressed="true">Интернет</button>
+                <button type="button" class="pill" data-plat="Телевидение" aria-pressed="false">ТВ</button>
+                <button type="button" class="pill" data-plat="Плазмы / форумы" aria-pressed="false">Форумы</button>
+                <button type="button" class="pill" data-plat="Кинотеатры" aria-pressed="false">Кинотеатры</button>
+              </div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-label">Порядок оплаты</div>
+              <div class="pills" role="group" aria-label="Порядок оплаты">
+                <button type="button" class="pill" data-pay="30/30/40" aria-pressed="true">30/30/40</button>
+                <button type="button" class="pill" data-pay="50/50" aria-pressed="false">50/50</button>
+                <button type="button" class="pill" data-pay="100% предоплата" aria-pressed="false">100%</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Block 2: Format & duration -->
+        <section class="card" aria-label="Формат и хронометраж">
+          <div class="card-title"><span>Формат и хронометраж</span></div>
+          <div class="pills" role="group" aria-label="Формат кадра" style="margin-bottom:14px">
+            <button type="button" class="pill" data-ratio="16:9" aria-pressed="true">16:9</button>
+            <button type="button" class="pill" data-ratio="9:16" aria-pressed="false">9:16</button>
+            <button type="button" class="pill" data-ratio="1:1" aria-pressed="false">1:1</button>
+            <button type="button" class="pill" data-ratio="21:9" aria-pressed="false">21:9</button>
+          </div>
+          <div class="dur-row">
+            <span>Хронометраж: <span class="dur-val" id="v-dur">50 сек</span></span>
+            <span class="dur-meta">Среднее кол-во кадров: <strong id="v-shots" style="color:#fff">25</strong></span>
+          </div>
+          <input type="range" id="dur" min="5" max="180" step="5" value="50" aria-label="Хронометраж в секундах">
+        </section>
+
+        <!-- Dynamic sections container -->
+        <div id="sections-root" class="calc-col"></div>
+      </div>
+
+      <!-- Sticky Summary -->
+      <aside class="summary" aria-live="polite">
+        <div class="sum-kicker">Итог проекта</div>
+        <div class="sum-total" id="sum-total">0 ₽</div>
+        <div class="sum-sub" id="sum-sub">За рекламу · 50 сек</div>
+
+        <div class="sum-rows">
+          <div class="sum-row"><span>Без налога</span><strong id="sum-net">0 ₽</strong></div>
+          <div class="sum-row"><span id="sum-tax-label">Налог 0%</span><strong id="sum-tax">0 ₽</strong></div>
+          <div class="sum-row"><span>Хронометраж</span><strong id="sum-dur">50 сек</strong></div>
+          <div class="sum-row"><span>Кадров (ориентир)</span><strong id="sum-shots">25</strong></div>
+          <div class="sum-row"><span>Порядок оплаты</span><strong id="sum-pay">30/30/40</strong></div>
+          <div class="sum-row"><span>Выбрано позиций</span><strong id="sum-count">0</strong></div>
         </div>
 
-        <div class="group">
-          <div class="label-row"><span class="label">Хронометраж основного ролика</span><span class="val" id="v-dur">30 сек</span></div>
-          <input type="range" id="dur" min="10" max="180" step="5" value="30">
+        <button type="button" class="btn btn-pink" id="btn-view">Посмотреть смету</button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-dark" id="btn-csv">↓ Excel (CSV)</button>
+          <button type="button" class="btn btn-dark" id="btn-pdf">↓ PDF / Печать</button>
         </div>
+        <button type="button" class="btn btn-dark" id="btn-reset" style="margin-top:10px">Очистить смету</button>
+        <a class="btn btn-white" href="https://sqbr.ru/#contact">Точный расчёт в SQBR ↗</a>
 
-        <div class="grid-2">
-          <div class="group">
-            <div class="label-row"><span class="label">Съёмочные смены</span><span class="val" id="v-days">1</span></div>
-            <input type="range" id="days" min="0" max="5" step="1" value="1">
-          </div>
-          <div class="group">
-            <div class="label-row"><span class="label">Локации</span><span class="val" id="v-locs">1</span></div>
-            <input type="range" id="locs" min="1" max="5" step="1" value="1">
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="group">
-            <div class="label-row"><span class="label">Актёры / герои в кадре</span><span class="val" id="v-actors">2</span></div>
-            <input type="range" id="actors" min="0" max="8" step="1" value="2">
-          </div>
-          <div class="group">
-            <div class="label-row"><span class="label">Адаптации (9:16, 6/15 сек, титры)</span><span class="val" id="v-cuts">2</span></div>
-            <input type="range" id="cuts" min="0" max="6" step="1" value="2">
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="group">
-            <div class="label-row"><span class="label">Графика и VFX</span></div>
-            <select id="gfx">
-              <option value="none">Без графики (только титры)</option>
-              <option value="basic" selected>Базовая 2D / клинап</option>
-              <option value="cgi">3D / VFX-шоты</option>
-              <option value="heavy">Тяжёлый CGI / симуляции</option>
-            </select>
-          </div>
-          <div class="group">
-            <div class="label-row"><span class="label">Права и площадки</span></div>
-            <select id="rights">
-              <option value="web" selected>Веб / соцсети (1 год)</option>
-              <option value="wide">Веб + наружка / форумы</option>
-              <option value="tv">ТВ / федеральная кампания</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="group">
-          <div class="label-row"><span class="label">Сроки запуска</span></div>
-          <div class="pills" role="group" aria-label="Срочность">
-            <button type="button" class="pill" data-rush="1" aria-pressed="true">Стандарт (3–5 нед.)</button>
-            <button type="button" class="pill" data-rush="1.25" aria-pressed="false">Срочно (×1.25)</button>
-          </div>
-        </div>
-      </section>
-
-      <aside class="panel result" aria-live="polite">
-        <div class="res-kicker">Ориентировочная вилка</div>
-        <div class="res-total" id="res-range">—</div>
-        <div class="res-meta" id="res-time">Оценка срока: —</div>
-
-        <div class="breakdown">
-          <div class="brow"><span>1. Препродакшн</span><strong id="b-pre">—</strong></div>
-          <div class="brow"><span>2. Продакшн / генерация</span><strong id="b-prod">—</strong></div>
-          <div class="brow"><span>3. Пост, графика и адаптации</span><strong id="b-post">—</strong></div>
-          <div class="brow"><span>4. Права, лицензии и резерв</span><strong id="b-rights">—</strong></div>
-        </div>
-
-        <button type="button" class="btn btn-pink" id="dl-csv">Скачать расчёт (CSV для Excel)</button>
-        <a class="btn btn-ghost" href="./estimate.xlsx" download>Скачать шаблон estimate.xlsx</a>
-        <a class="btn btn-white" href="https://sqbr.ru/#contact">Получить точную смету SQBR ↗</a>
-
-        <p class="disclaimer">Цены ориентировочные для рынка Москвы / РФ без учёта НДС. Внутренние согласования, командировки, спецтехника и выкуп прав сверх базового пакета считаются отдельно.</p>
+        <p class="sum-note">Курсы валют ориентировочные (для навигации). Сайт работает полностью в браузере — ваши расчёты никуда не отправляются, пока вы сами не напишете в SQBR.</p>
       </aside>
     </div>
   </main>
 
+  <footer class="calc-footer">
+    <span>© SQBR · Москва · Видеопродакшн, 3D/VFX, AI и диджитал</span>
+    <span style="display:flex;gap:18px;flex-wrap:wrap">
+      <a href="https://sqbr.ru/blog/skolko-stoit-reklamnyj-rolik.html">Разбор сметы</a>
+      <a href="https://sqbr.ru/blog/semka-3d-ili-ai.html">Съёмка vs 3D vs AI</a>
+      <a href="./estimate.xlsx">Шаблон estimate.xlsx</a>
+      <a href="https://sqbr.ru/">sqbr.ru ↗</a>
+    </span>
+  </footer>
+
+  <dialog id="estimate-modal" aria-label="Смета проекта">
+    <div class="mod-head">
+      <h2>Предварительная смета</h2>
+      <button type="button" class="mod-close" id="mod-close" aria-label="Закрыть">×</button>
+    </div>
+    <div class="mod-body" id="mod-body"></div>
+    <div class="mod-foot">
+      <strong id="mod-total" style="font:700 18px/1 Unbounded,sans-serif;color:#ff4396"></strong>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-dark" style="width:auto;padding:10px 18px" id="mod-csv">↓ Excel (CSV)</button>
+        <a class="btn btn-pink" style="width:auto;padding:10px 18px" href="https://sqbr.ru/#contact">Отправить в SQBR ↗</a>
+      </div>
+    </div>
+  </dialog>
+
   <script>
     (() => {
-      let fmt = 'live';
-      let rush = 1;
-      let lastCalc = {};
+      // Настройка ставок (база в ₽). Легко править в одном месте.
+      const FX = {
+        RUB: { sym: '₽', rate: 1 },
+        USD: { sym: '$', rate: 1 / 92 },
+        EUR: { sym: '€', rate: 1 / 100 },
+        KZT: { sym: '₸', rate: 5.2 },
+      };
 
-      const fmtMoney = n => Math.round(n / 1000).toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' 000 ₽';
+      const SECTIONS = [
+        {
+          id: 'prep',
+          title: 'Подготовка и AI-продакшн',
+          items: [
+            { id: 'mgmt', name: 'Менеджмент проекта и команд', kind: 'pct', pct: 20, desc: 'Продюсирование, график, коммуникация' },
+            { id: 'dir', name: 'Режиссура проекта', kind: 'sec', rate: 500, checked: true },
+            { id: 'blocking', name: 'Постановка кадров / шотлист', kind: 'sec', rate: 500 },
+            { id: 'ai_creator', name: 'AI-креатор / генерация сцен', kind: 'sec', rate: 500 },
+            { id: 'idea', name: 'Разработка идеи и сценария', kind: 'sec', rate: 100 },
+            { id: 'vcast', name: 'Виртуальный кастинг', kind: 'qty', rate: 1000, unit: 'актёр' },
+            { id: 'looks', name: 'Подбор образов и референсов', kind: 'qty', rate: 500, unit: 'образ' },
+            { id: 'locs', name: 'Создание AI-локаций', kind: 'qty', rate: 500, unit: 'лок.' },
+            { id: 'artdir', name: 'Худ. наполнение локации', kind: 'qty', rate: 2000, unit: 'лок.' },
+            { id: 'ai_obj', name: 'AI-адаптация реального объекта', kind: 'qty', rate: 500, unit: 'шт' },
+          ],
+        },
+        {
+          id: 'shoot',
+          title: 'Живая съёмка (опционально)',
+          sub: 'Если нужен продакшн с камерой',
+          items: [
+            { id: 'shoot_day', name: 'Съёмочная смена под ключ (группа + техника)', kind: 'qty', rate: 290000, unit: 'смена', min: 1 },
+            { id: 'shoot_loc', name: 'Аренда локации / павильона', kind: 'qty', rate: 50000, unit: 'лок.' },
+            { id: 'shoot_actor', name: 'Живой актёр / модель', kind: 'qty', rate: 25000, unit: 'чел.' },
+          ],
+        },
+        {
+          id: 'retouch',
+          title: 'AI-ретушь и улучшение',
+          items: [
+            { id: 'regen', name: 'Регенерация реальных кадров', kind: 'sec_part', rate: 750, defaultSec: 10 },
+            { id: 'extend', name: 'Расширение отснятых сцен', kind: 'sec_part', rate: 750, defaultSec: 10 },
+            { id: 'airetouch', name: 'AI-ретушь кадров', kind: 'sec_part', rate: 750, defaultSec: 10 },
+            { id: 'upscale', name: 'Апскейл до 4K', kind: 'sec_part', rate: 750, defaultSec: 10 },
+          ],
+        },
+        {
+          id: 'post',
+          title: 'Постпродакшн',
+          items: [
+            { id: 'edit', name: 'Монтаж ролика', kind: 'sec', rate: 500, checked: true },
+            { id: 'color', name: 'Цветокоррекция', kind: 'sec', rate: 500 },
+            { id: 'subs', name: 'Титры и субтитры', kind: 'sec', rate: 100 },
+            { id: 'vfx', name: 'VFX / 3D-графика', kind: 'sec_part', rate: 5000, defaultSec: 10 },
+            { id: 'stock', name: 'Футажи / стоки (лицензия)', kind: 'qty', rate: 1000, unit: 'шт' },
+            { id: 'rev2', name: '2 списка правок', kind: 'free', checked: true },
+            { id: 'rev_extra', name: 'Дополнительный список правок', kind: 'pct', pct: 5 },
+            { id: 'adapt', name: 'Адаптация / доп. версия монтажа (9:16, 15 сек)', kind: 'qty', rate: 12000, unit: 'верс.' },
+          ],
+        },
+        {
+          id: 'audio',
+          title: 'Звук и музыка',
+          items: [
+            { id: 'vo_ai', name: 'Закадровый голос AI', kind: 'sec_part', rate: 300, defaultSec: 10 },
+            { id: 'vo_live', name: 'Живой диктор + запись', kind: 'qty', rate: 15000, unit: 'зап.' },
+            { id: 'sfx', name: 'Шумовое оформление / саунд-дизайн', kind: 'sec', rate: 300 },
+            { id: 'music_lib', name: 'Музыкальный трек с лицензией', kind: 'qty', rate: 2500, unit: 'трек' },
+            { id: 'music_ai', name: 'Создание уникального трека (AI)', kind: 'qty', rate: 3000, unit: 'трек' },
+          ],
+        },
+        {
+          id: 'rights',
+          title: 'Авторские права и условия',
+          items: [
+            { id: 'ip_buyout', name: 'Отчуждение авторских прав', kind: 'pct', pct: 50, group: 'ip_mode' },
+            { id: 'no_portfolio', name: 'Запрет на публикацию в портфолио (NDA)', kind: 'pct', pct: 50, group: 'ip_mode' },
+            { id: 'raw', name: 'Передача исходных материалов', kind: 'pct', pct: 25 },
+            { id: 'markup', name: 'MarkUp / агентский резерв', kind: 'pct', pct: 10 },
+          ],
+        },
+      ];
+
+      const state = {
+        cur: 'RUB',
+        tax: 0,
+        type: 'Реклама',
+        plat: 'Интернет',
+        pay: '30/30/40',
+        ratio: '16:9',
+        dur: 50,
+        checked: {},
+        qty: {},
+      };
+
+      SECTIONS.forEach(s => s.items.forEach(it => {
+        state.checked[it.id] = Boolean(it.checked);
+        state.qty[it.id] = it.kind === 'sec_part' ? (it.defaultSec || 10) : 1;
+      }));
+
       const el = id => document.getElementById(id);
+      const root = el('sections-root');
 
-      document.querySelectorAll('[data-fmt]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          fmt = btn.dataset.fmt;
-          document.querySelectorAll('[data-fmt]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-          if (fmt === 'ai' || fmt === 'cgi') {
-            el('days').value = 0;
-            el('actors').value = 0;
-            if (fmt === 'cgi') el('gfx').value = 'cgi';
-          } else {
-            if (Number(el('days').value) === 0) el('days').value = 1;
-            if (fmt === 'hybrid' && el('gfx').value === 'none') el('gfx').value = 'basic';
-          }
-          calc();
-        });
-      });
-
-      document.querySelectorAll('[data-rush]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          rush = Number(btn.dataset.rush);
-          document.querySelectorAll('[data-rush]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-          calc();
-        });
-      });
-
-      ['dur', 'days', 'locs', 'actors', 'cuts', 'gfx', 'rights'].forEach(id => {
-        el(id).addEventListener('input', calc);
-        el(id).addEventListener('change', calc);
-      });
-
-      function calc() {
-        const dur = Number(el('dur').value);
-        const days = Number(el('days').value);
-        const locs = Number(el('locs').value);
-        const actors = Number(el('actors').value);
-        const cuts = Number(el('cuts').value);
-        const gfx = el('gfx').value;
-        const rights = el('rights').value;
-
-        el('v-dur').textContent = dur + ' сек';
-        el('v-days').textContent = days;
-        el('v-locs').textContent = locs;
-        el('v-actors').textContent = actors;
-        el('v-cuts').textContent = cuts;
-
-        // 1. Preproduction
-        let pre = fmt === 'ai' ? 65000 : 140000;
-        pre += (dur > 30 ? Math.ceil((dur - 30) / 30) * 25000 : 0);
-        pre += days * 25000;
-        if (fmt === 'cgi') pre += 50000;
-
-        // 2. Production / Generation
-        let prod = 0;
-        if (days > 0) {
-          prod += days * 290000; // crew + camera/light + transport baseline
-          prod += Math.max(0, locs - 1) * 45000;
-          prod += actors * 25000 * days;
-        }
-        if (fmt === 'ai') {
-          prod += 80000 + Math.ceil(dur / 15) * 45000;
-        } else if (fmt === 'cgi') {
-          prod += 180000 + Math.ceil(dur / 15) * 90000;
-        } else if (fmt === 'hybrid') {
-          prod += 90000;
-        }
-
-        // 3. Post & GFX
-        const gfxCost = { none: 0, basic: 55000, cgi: 190000, heavy: 480000 }[gfx];
-        let post = 75000 + Math.ceil(dur / 30) * 30000 + gfxCost + cuts * 15000;
-
-        // 4. Rights & Contingency
-        let rightsCost = 20000; // music + fonts baseline
-        const buyoutMult = { web: 20000, wide: 45000, tv: 110000 }[rights];
-        rightsCost += actors * buyoutMult;
-        if (rights === 'tv') rightsCost += 60000; // extended music/broadcast
-
-        const direct = (pre + prod + post + rightsCost) * rush;
-        const contingency = Math.round(direct * 0.12);
-        const total = direct + contingency;
-        const low = total * 0.9;
-        const high = total * 1.2;
-
-        // Timeline estimate
-        let weeks = fmt === 'ai' ? '1–2 недели' : fmt === 'cgi' ? '4–7 недель' : (days >= 3 ? '5–8 недель' : '3–5 недель');
-        if (rush > 1) weeks = 'ускоренный график (по согласованию)';
-
-        el('b-pre').textContent = fmtMoney(pre * rush);
-        el('b-prod').textContent = fmtMoney(prod * rush);
-        el('b-post').textContent = fmtMoney(post * rush);
-        el('b-rights').textContent = fmtMoney(rightsCost * rush + contingency);
-        el('res-range').textContent = `${fmtMoney(low)} — ${fmtMoney(high)}`;
-        el('res-time').textContent = `Оценка срока: ${weeks}`;
-
-        lastCalc = {
-          fmt, dur, days, locs, actors, cuts, gfx, rights, rush,
-          pre: Math.round(pre * rush),
-          prod: Math.round(prod * rush),
-          post: Math.round(post * rush),
-          rights: Math.round(rightsCost * rush + contingency),
-          low: Math.round(low),
-          high: Math.round(high)
-        };
+      function fmt(rub) {
+        const fx = FX[state.cur];
+        const v = Math.round(rub * fx.rate);
+        return v.toLocaleString('ru-RU').replace(/\u00a0/g, ' ') + ' ' + fx.sym;
       }
 
-      el('dl-csv').addEventListener('click', () => {
-        const c = lastCalc;
+      function renderSections() {
+        root.innerHTML = '';
+        SECTIONS.forEach(sec => {
+          const card = document.createElement('section');
+          card.className = 'card';
+          card.innerHTML = `<div class="card-title"><span>${sec.title}</span>${sec.sub ? `<span class="card-sub">${sec.sub}</span>` : ''}</div>`;
+          const list = document.createElement('div');
+          list.className = 'opt-list';
+
+          sec.items.forEach(it => {
+            const row = document.createElement('label');
+            row.className = 'opt';
+            const inputType = it.group ? 'checkbox' : 'checkbox';
+            const qtyHtml = (it.kind === 'qty' || it.kind === 'sec_part')
+              ? `<div class="opt-qty" data-qty-wrap="${it.id}">
+                   <button type="button" class="qty-btn" data-act="dec" data-id="${it.id}" aria-label="Меньше">−</button>
+                   <span class="qty-val" id="q-${it.id}">${state.qty[it.id]}${it.kind === 'sec_part' ? 'с' : ''}</span>
+                   <button type="button" class="qty-btn" data-act="inc" data-id="${it.id}" aria-label="Больше">+</button>
+                 </div>`
+              : '';
+            row.innerHTML = `
+              <input type="${inputType}" data-id="${it.id}" ${state.checked[it.id] ? 'checked' : ''}>
+              <span>
+                <span class="opt-name">${it.name}</span>
+                <span class="opt-price" id="p-${it.id}"></span>
+              </span>
+              ${qtyHtml}
+            `;
+            list.appendChild(row);
+          });
+
+          card.appendChild(list);
+          root.appendChild(card);
+        });
+
+        root.querySelectorAll('input[data-id]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const id = inp.dataset.id;
+            const item = findItem(id);
+            if (item && item.group && inp.checked) {
+              // mutual option like radio, but still uncheckable
+              SECTIONS.forEach(s => s.items.forEach(o => {
+                if (o.group === item.group && o.id !== id) {
+                  state.checked[o.id] = false;
+                  const other = root.querySelector(`input[data-id="${o.id}"]`);
+                  if (other) other.checked = false;
+                }
+              }));
+            }
+            state.checked[id] = inp.checked;
+            calc();
+          });
+        });
+
+        root.querySelectorAll('.qty-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const id = btn.dataset.id;
+            const it = findItem(id);
+            const step = it.kind === 'sec_part' ? 5 : 1;
+            const min = it.kind === 'sec_part' ? 5 : 1;
+            const max = it.kind === 'sec_part' ? state.dur : 30;
+            let val = state.qty[id] + (btn.dataset.act === 'inc' ? step : -step);
+            val = Math.max(min, Math.min(max, val));
+            state.qty[id] = val;
+            el('q-' + id).textContent = val + (it.kind === 'sec_part' ? 'с' : '');
+            if (!state.checked[id]) {
+              state.checked[id] = true;
+              root.querySelector(`input[data-id="${id}"]`).checked = true;
+            }
+            calc();
+          });
+        });
+      }
+
+      function findItem(id) {
+        for (const s of SECTIONS) {
+          for (const it of s.items) if (it.id === id) return it;
+        }
+        return null;
+      }
+
+      function calc() {
+        const shots = Math.max(1, Math.round(state.dur / 2));
+        el('v-dur').textContent = state.dur + ' сек';
+        el('v-shots').textContent = shots;
+        el('v-tax').textContent = state.tax + '%';
+
+        // Pass 1: base fixed/sec/qty items
+        let base = 0;
+        const lines = [];
+
+        SECTIONS.forEach(s => s.items.forEach(it => {
+          let price = 0;
+          let hint = '';
+          if (it.kind === 'free') {
+            el('p-' + it.id).innerHTML = '<span class="opt-free">Бесплатно</span>';
+            if (state.checked[it.id]) lines.push({ sec: s.title, name: it.name, detail: 'включено', rub: 0 });
+            return;
+          }
+          if (it.kind === 'sec') {
+            price = it.rate * state.dur;
+            hint = `<strong>${fmt(price)}</strong> за ${state.dur} сек · ${fmt(it.rate)}/сек`;
+          } else if (it.kind === 'sec_part') {
+            const q = Math.min(state.qty[it.id], state.dur);
+            state.qty[it.id] = q;
+            const qEl = el('q-' + it.id);
+            if (qEl) qEl.textContent = q + 'с';
+            price = it.rate * q;
+            hint = `<strong>${fmt(price)}</strong> за ${q} сек · ${fmt(it.rate)}/сек`;
+          } else if (it.kind === 'qty') {
+            const q = state.qty[it.id];
+            price = it.rate * q;
+            hint = `<strong>${fmt(price)}</strong> · ${fmt(it.rate)} × ${q} ${it.unit}`;
+          }
+          if (it.kind !== 'pct') {
+            el('p-' + it.id).innerHTML = hint;
+            if (state.checked[it.id]) {
+              base += price;
+              lines.push({ sec: s.title, name: it.name, detail: it.kind === 'qty' ? `${state.qty[it.id]} ${it.unit}` : (it.kind === 'sec_part' ? `${state.qty[it.id]} сек` : `${state.dur} сек`), rub: price });
+            }
+          }
+        }));
+
+        // Pass 2: percentage items (computed on base)
+        let pctTotal = 0;
+        SECTIONS.forEach(s => s.items.forEach(it => {
+          if (it.kind !== 'pct') return;
+          const add = Math.round(base * (it.pct / 100));
+          el('p-' + it.id).innerHTML = `+${it.pct}% · <strong>${fmt(add)}</strong>`;
+          if (state.checked[it.id]) {
+            pctTotal += add;
+            lines.push({ sec: s.title, name: it.name, detail: `+${it.pct}%`, rub: add });
+          }
+        }));
+
+        const net = base + pctTotal;
+        const taxRub = Math.round(net * (state.tax / 100));
+        const total = net + taxRub;
+
+        el('sum-total').textContent = fmt(total);
+        el('sum-sub').textContent = `${state.type} · ${state.dur} сек · ${state.ratio}`;
+        el('sum-net').textContent = fmt(net);
+        el('sum-tax-label').textContent = `Налог ${state.tax}%`;
+        el('sum-tax').textContent = fmt(taxRub);
+        el('sum-dur').textContent = state.dur + ' сек';
+        el('sum-shots').textContent = shots;
+        el('sum-pay').textContent = state.pay;
+        el('sum-count').textContent = lines.length;
+
+        state._last = { lines, net, taxRub, total, shots };
+      }
+
+      function bindGroup(attr, key) {
+        document.querySelectorAll(`[data-${attr}]`).forEach(btn => {
+          btn.addEventListener('click', () => {
+            state[key] = btn.dataset[attr];
+            document.querySelectorAll(`[data-${attr}]`).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+            calc();
+          });
+        });
+      }
+
+      bindGroup('cur', 'cur');
+      bindGroup('type', 'type');
+      bindGroup('plat', 'plat');
+      bindGroup('pay', 'pay');
+      bindGroup('ratio', 'ratio');
+
+      el('tax').addEventListener('input', e => { state.tax = Number(e.target.value); calc(); });
+      el('dur').addEventListener('input', e => { state.dur = Number(e.target.value); calc(); });
+
+      function downloadCsv() {
+        const d = state._last;
         const rows = [
-          ['Расчёт сметы видеоролика (ориентир, SQBR — sqbr.ru)', ''],
-          ['Дата расчёта', new Date().toLocaleDateString('ru-RU')],
-          ['Формат', c.fmt],
-          ['Хронометраж (сек)', c.dur],
-          ['Съёмочных смен', c.days],
-          ['Локаций', c.locs],
-          ['Актёров', c.actors],
-          ['Адаптаций', c.cuts],
-          ['Графика / VFX', c.gfx],
-          ['Права', c.rights],
-          ['Коэффициент срочности', c.rush],
+          ['Предварительная смета видеопроекта — SQBR (sqbr.ru)', ''],
+          ['Дата', new Date().toLocaleDateString('ru-RU')],
+          ['Тип ролика', state.type],
+          ['Площадка', state.plat],
+          ['Формат / хронометраж', `${state.ratio} / ${state.dur} сек`],
+          ['Порядок оплаты', state.pay],
+          ['Валюта', state.cur],
           ['', ''],
-          ['Блок', 'Сумма (₽)'],
-          ['1. Препродакшн', c.pre],
-          ['2. Продакшн / генерация', c.prod],
-          ['3. Пост, графика и адаптации', c.post],
-          ['4. Права, лицензии и резерв', c.rights],
-          ['Итого (нижняя граница)', c.low],
-          ['Итого (верхняя граница)', c.high],
+          ['Раздел', 'Позиция', 'Объём', `Сумма (${FX[state.cur].sym})`],
+          ...d.lines.map(l => [l.sec, l.name, l.detail, Math.round(l.rub * FX[state.cur].rate)]),
+          ['', '', 'Без налога', Math.round(d.net * FX[state.cur].rate)],
+          ['', '', `Налог ${state.tax}%`, Math.round(d.taxRub * FX[state.cur].rate)],
+          ['', '', 'ИТОГО', Math.round(d.total * FX[state.cur].rate)],
         ];
         const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'sqbr-video-estimate.csv';
+        a.download = 'sqbr-estimate.csv';
         a.click();
         URL.revokeObjectURL(a.href);
+      }
+
+      el('btn-csv').addEventListener('click', downloadCsv);
+      el('mod-csv').addEventListener('click', downloadCsv);
+      el('btn-pdf').addEventListener('click', () => window.print());
+
+      el('btn-reset').addEventListener('click', () => {
+        SECTIONS.forEach(s => s.items.forEach(it => {
+          state.checked[it.id] = it.id === 'rev2';
+          const inp = root.querySelector(`input[data-id="${it.id}"]`);
+          if (inp) inp.checked = state.checked[it.id];
+        }));
+        state.tax = 0; el('tax').value = 0;
+        calc();
       });
 
+      const modal = el('estimate-modal');
+      el('btn-view').addEventListener('click', () => {
+        const d = state._last;
+        const rows = d.lines.map(l => `<tr><td>${l.name}<br><small style="color:rgba(255,255,255,.45)">${l.sec}</small></td><td>${l.detail}</td><td>${fmt(l.rub)}</td></tr>`).join('');
+        el('mod-body').innerHTML = `
+          <p style="font-size:13px;color:rgba(255,255,255,.65);margin-bottom:14px">${state.type} · ${state.plat} · ${state.ratio} · ${state.dur} сек · Оплата ${state.pay}</p>
+          <table class="mod-table">
+            <thead><tr><th>Позиция</th><th>Объём</th><th>Сумма</th></tr></thead>
+            <tbody>${rows || '<tr><td colspan="3" style="color:rgba(255,255,255,.5)">Пока ничего не выбрано</td></tr>'}</tbody>
+          </table>
+          <p style="margin-top:14px;font-size:13px;color:rgba(255,255,255,.65)">Без налога: ${fmt(d.net)} · Налог (${state.tax}%): ${fmt(d.taxRub)}</p>
+        `;
+        el('mod-total').textContent = 'Итого: ' + fmt(d.total);
+        modal.showModal();
+      });
+      el('mod-close').addEventListener('click', () => modal.close());
+      modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+      renderSections();
       calc();
     })();
   </script>
