@@ -5,7 +5,7 @@
 ## Монтаж, цвет и звук
 - **DaVinci Resolve** — монтаж, цветокоррекция и звук в одном пайплайне.
 - **Adobe Premiere Pro / After Effects** — классический стек для рекламы, моушн-графики и совместной работы с агентствами.
-- **ffmpeg / ffprobe** — пакетное перекодирование для веба (`H.264`, `yuv420p`, `+faststart`), нарезка превью и QC-проверки (см. [`scripts/check-video.sh`](../scripts/check-video.sh)).
+- **ffmpeg / ffprobe** — пакетное перекодирование для веба (`H.264`, `yuv420p`, `+faststart`), нарезка превью и QC-проверки (см. [`scripts/check_video.sh`](../scripts/check_video.sh)).
 
 ## 3D / VFX / композитинг
 - **Blender** — универсальный open-source 3D-пайплайн для сцен, превиза и графики.

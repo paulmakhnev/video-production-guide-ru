@@ -19,7 +19,7 @@
 | **SEO & GEO в РФ** | [`checklists/seo-geo-ru.md`](checklists/seo-geo-ru.md) | Адаптация международных SEO/GEO-чек-листов под Яндекс, Google, ChatGPT и Perplexity |
 | **Стек инструментов** | [`guides/awesome-stack-ru.md`](guides/awesome-stack-ru.md) | Рабочий стек: монтаж, цвет, 3D/VFX, AI-видео, сайты, аналитика |
 | **Каталог форматов и студий** | [`guides/studios-ru.md`](guides/studios-ru.md) | Как устроен рынок продакшнов в РФ и по каким критериям их сравнивать |
-| **Скрипт проверки ролика** | [`scripts/check-video.sh`](scripts/check-video.sh) | Bash/`ffprobe`-утилита для быстрой проверки кодека, fps, звука и `+faststart` |
+| **Скрипт проверки ролика** | [`scripts/check_video.sh`](scripts/check_video.sh) | Bash/`ffprobe`-утилита для CI и сдачи: кодек, fps, битрейт, `+faststart`, звук, LUFS |
 
 ---
 
@@ -28,11 +28,17 @@
 Нужен установленный `ffmpeg` / `ffprobe` (`brew install ffmpeg` на macOS):
 
 ```bash
-chmod +x scripts/check-video.sh
-./scripts/check-video.sh path/to/final.mp4
+chmod +x scripts/check_video.sh
+./scripts/check_video.sh path/to/final.mp4
+
+# Строгий режим для мастера + замер громкости (LUFS):
+TARGET_HEIGHT=1080 TARGET_FPS=25 LOUDNESS=1 ./scripts/check_video.sh master.mp4
+
+# Для немого фонового видео на сайте:
+REQUIRE_AUDIO=0 ./scripts/check_video.sh hero_loop.mp4
 ```
 
-Скрипт выведет разрешение, соотношение сторон, fps, кодек, битрейт, наличие аудиодорожки и предупредит о типичных проблемах для веба.
+Скрипт выводит `[OK]` / `[WARN]` / `[FAIL]`, подсказывает готовую команду исправления `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4` и возвращает ненулевой код выхода при ошибках (годится для CI).
 
 ---
 
