@@ -1,6 +1,7 @@
-# Видеопродакшн, AI и диджитал в РФ — открытый справочник SQBR
+# Видеопродакшн, AI и диджитал в РФ (2027) — открытый справочник SQBR
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-ff4396.svg)](LICENSE)
+[![Web](https://img.shields.io/badge/Веб--витрина-GitHub%20Pages-ff4396.svg)](https://paulmakhnev.github.io/video-production-guide-ru/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-222.svg)](LICENSE)
 [![Author: SQBR](https://img.shields.io/badge/Автор-SQBR-101010.svg)](https://sqbr.ru/)
 [![Blog](https://img.shields.io/badge/Разборы-sqbr.ru%2Fblog-222.svg)](https://sqbr.ru/blog/)
 

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Видеопродакшн, AI и SEO/GEO в РФ (2027) — открытый справочник SQBR</title>
+  <meta name="description" content="Открытый русскоязычный справочник по видеопродакшну, 3D/VFX, AI и SEO/GEO на 2027 год от студии SQBR (sqbr.ru): шаблон брифа, чек-листы приёмки и ffprobe-скрипт.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://paulmakhnev.github.io/video-production-guide-ru/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Видеопродакшн, AI и SEO/GEO в РФ (2027) — справочник SQBR">
+  <meta property="og:description" content="Практический гайд для маркетологов, продюсеров и агентств: съёмка vs 3D/VFX vs AI, шаблон брифа, чек-лист приёмки и ffprobe-скрипт.">
+  <meta property="og:url" content="https://paulmakhnev.github.io/video-production-guide-ru/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Видеопродакшн, AI и SEO/GEO в РФ — открытый справочник 2027",
+    "inLanguage": "ru",
+    "url": "https://paulmakhnev.github.io/video-production-guide-ru/",
+    "author": {
+      "@type": "Organization",
+      "name": "SQBR",
+      "url": "https://sqbr.ru/",
+      "sameAs": [
+        "https://t.me/paul_makhnev",
+        "https://github.com/paulmakhnev/video-production-guide-ru"
+      ]
+    }
+  }
+  </script>
+  <style>
+    :root{
+      --bg:#101010;
+      --surface:#161619;
+      --surface-2:#1c1c20;
+      --ink:#f5f5f7;
+      --muted:rgba(255,255,255,.66);
+      --line:rgba(255,255,255,.12);
+      --pink:#ff4396;
+    }
+    *{box-sizing:border-box;margin:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+    header{
+      position:sticky;top:0;z-index:20;
+      background:rgba(16,16,16,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{max-width:1180px;margin:0 auto;padding:14px 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font:700 15px/1 Unbounded,sans-serif;letter-spacing:-.03em}
+    .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+    .nav-links{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted)}
+    .nav-links a:hover{color:var(--pink)}
+    .nav-cta{padding:9px 18px;border-radius:99px;background:#fff;color:#101010;font-size:13px;font-weight:600;white-space:nowrap;transition:background-color .2s}
+    .nav-cta:hover{background:var(--pink)}
+
+    main{max-width:1180px;margin:0 auto;padding:clamp(44px,6vw,88px) 5vw clamp(64px,8vw,120px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+    .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink)}
+    h1{font:700 clamp(32px,5.4vw,72px)/1.03 Unbounded,sans-serif;letter-spacing:-.04em;color:#fff;margin-bottom:22px}
+    .lead{max-width:60ch;font-size:clamp(16px,1.4vw,21px);line-height:1.5;color:var(--muted)}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:99px;font-size:14px;font-weight:600;transition:all .2s ease}
+    .btn-primary{background:var(--pink);color:#101010}
+    .btn-primary:hover{background:#fff}
+    .btn-ghost{border:1px solid rgba(255,255,255,.22);color:#fff}
+    .btn-ghost:hover{border-color:var(--pink);color:var(--pink)}
+
+    section{margin-top:clamp(56px,7vw,92px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
+    h2{font:700 clamp(24px,3.2vw,40px)/1.12 Unbounded,sans-serif;letter-spacing:-.035em;margin-bottom:14px;color:#fff}
+    .sec-sub{max-width:62ch;color:var(--muted);margin-bottom:28px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+    .card{display:flex;flex-direction:column;justify-content:space-between;padding:24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);transition:border-color .22s,transform .22s}
+    .card:hover{border-color:var(--pink);transform:translateY(-2px)}
+    .card-tag{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);margin-bottom:10px}
+    .card h3{font:600 18px/1.25 Unbounded,sans-serif;letter-spacing:-.025em;color:#fff;margin-bottom:8px}
+    .card p{font-size:14px;color:var(--muted);line-height:1.48}
+    .card-go{margin-top:18px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+    .card:hover .card-go{color:var(--pink)}
+
+    .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+    table{width:100%;border-collapse:collapse;min-width:680px;font-size:14px}
+    th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+    th{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);background:var(--surface-2)}
+    tr:last-child td{border-bottom:0}
+    td:first-child{font-weight:600;color:#fff;white-space:nowrap}
+
+    .code-box{position:relative;padding:22px 24px;border-radius:14px;background:#0b0b0d;border:1px solid var(--line);overflow-x:auto;font-size:13.5px;line-height:1.65;color:#e4e4e7}
+    .copy-btn{position:absolute;top:14px;right:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:#fff;font:500 12px/1 Inter,sans-serif;cursor:pointer}
+    .copy-btn:hover{border-color:var(--pink);color:var(--pink)}
+
+    .list-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+    .box{padding:24px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+    .box h3{font:600 16px/1.3 Unbounded,sans-serif;margin-bottom:12px;color:#fff}
+    .box ul,.box ol{padding-left:18px;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+    .box strong{color:#fff}
+
+    footer{max-width:1180px;margin:0 auto;padding:28px 5vw 56px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:var(--muted)}
+    footer a{color:#fff}
+    footer a:hover{color:var(--pink)}
+
+    @media(max-width:720px){
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="https://sqbr.ru/"><span class="brand-dot"></span>SQBR Guide 2027</a>
+      <nav class="nav-links" aria-label="Разделы">
+        <a href="#materials">Материалы</a>
+        <a href="#compare">Съёмка vs AI</a>
+        <a href="#script">check_video.sh</a>
+        <a href="#mistakes">Ошибки</a>
+      </nav>
+      <a class="nav-cta" href="https://sqbr.ru/#contact">Обсудить проект ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">Открытый справочник · РФ · 2027</div>
+    <h1>Видеопродакшн, AI и SEO/GEO без воды</h1>
+    <p class="lead">Практический гайд для маркетологов, продюсеров и агентств от студии <a href="https://sqbr.ru/" style="color:#fff;border-bottom:1px solid var(--pink)">SQBR</a>: как выбрать формат ролика, собрать честный бриф, проверить деливери скриптом и настроить видимость сайта в Яндексе, Google и ИИ-поиске.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/paulmakhnev/video-production-guide-ru">Открыть на GitHub ↗</a>
+      <a class="btn btn-ghost" href="https://sqbr.ru/blog/">Разборы и сметы на sqbr.ru</a>
+      <a class="btn btn-ghost" href="https://sqbr.ru/kp/">Открытый архив питчей</a>
+    </div>
+
+    <section id="materials">
+      <h2>Материалы репозитория</h2>
+      <p class="sec-sub">Всё под лицензией MIT — можно форкать, забирать в команду и дополнять через Pull Request.</p>
+      <div class="grid">
+        <a class="card" href="https://github.com/paulmakhnev/video-production-guide-ru/blob/main/templates/brief.md">
+          <div><div class="card-tag">Шаблон</div><h3>Бриф на ролик</h3><p>Структура из 5 ключевых блоков + 10 типичных ошибок брифа, которые раздувают смету.</p></div>
+          <span class="card-go">Открыть Markdown ↗</span>
+        </a>
+        <a class="card" href="https://github.com/paulmakhnev/video-production-guide-ru/blob/main/guides/shooting-vs-3d-vs-ai.md">
+          <div><div class="card-tag">Выбор формата</div><h3>Съёмка vs 3D vs AI</h3><p>Сроки, ориентиры рынка РФ на 2027 год, гибридный пайплайн и вопросы до оплаты.</p></div>
+          <span class="card-go">Открыть Markdown ↗</span>
+        </a>
+        <a class="card" href="https://github.com/paulmakhnev/video-production-guide-ru/blob/main/checklists/video-qc.md">
+          <div><div class="card-tag">QC</div><h3>Приёмка видео</h3><p>Технические требования, звук LUFS, титры, безопасные зоны и юридический пакет сдачи.</p></div>
+          <span class="card-go">Открыть Markdown ↗</span>
+        </a>
+        <a class="card" href="https://github.com/paulmakhnev/video-production-guide-ru/blob/main/checklists/vendor-selection.md">
+          <div><div class="card-tag">Тендер</div><h3>Выбор продакшна</h3><p>Вопросы на первый созвон, красные флаги в смете и 5 анти-паттернов проекта.</p></div>
+          <span class="card-go">Открыть Markdown ↗</span>
+        </a>
+        <a class="card" href="https://github.com/paulmakhnev/video-production-guide-ru/blob/main/checklists/seo-geo-ru.md">
+          <div><div class="card-tag">SEO & GEO · РФ</div><h3>Чек-лист сайта</h3><p>Адаптация международных чек-листов под Яндекс.Вебмастер, Метрику, Google и llms.txt.</p></div>
+          <span class="card-go">Открыть Markdown ↗</span>
+        </a>
+        <a class="card" href="https://github.com/paulmakhnev/video-production-guide-ru/blob/main/guides/studios-ru.md">
+          <div><div class="card-tag">Рынок РФ</div><h3>Карта студий</h3><p>4 формата подрядчиков и открытый каталог без проплаченных рейтингов (открыт к PR).</p></div>
+          <span class="card-go">Открыть Markdown ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Живая съёмка, 3D/VFX или AI — ориентиры 2027</h2>
+      <p class="sec-sub">Навигация по рынку РФ (не фиксированный прайс): итоговая смета всегда считается под конкретный сценарий.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Критерий</th><th>Живая съёмка</th><th>3D / VFX</th><th>AI-генерация</th><th>Гибрид</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Доверие зрителя</td><td>Максимальное</td><td>Высокое (продукт/tech)</td><td>Среднее</td><td>Высокое</td></tr>
+            <tr><td>Контроль правок</td><td>Сложно переснять</td><td>Высокий</td><td>Непредсказуемый</td><td>Оптимальный</td></tr>
+            <tr><td>Сроки (15–30 сек)</td><td>3–8 недель</td><td>2–6 недель</td><td>Дни (драфт), 1–3 нед.</td><td>2–4 недели</td></tr>
+            <tr><td>Ориентир бюджета</td><td>от ~500 000 ₽</td><td>Сопоставимо</td><td>Дешевле на превизе</td><td>Оптимум по цене/качеству</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="script">
+      <h2>Автопроверка ролика: <code>check_video.sh</code></h2>
+      <p class="sec-sub">Проверяет кодек, разрешение, fps, пиксельный формат, наличие звука, <code>+faststart</code> (<code>moov</code>/<code>mdat</code>) и громкость <code>LUFS</code>. Возвращает exit code для CI.</p>
+      <div class="code-box">
+        <button class="copy-btn" type="button" id="copy-cmd">Копировать</button>
+        <pre><code id="cmd-text">curl -fsSL https://raw.githubusercontent.com/paulmakhnev/video-production-guide-ru/main/scripts/check_video.sh -o check_video.sh
+chmod +x check_video.sh
+
+# Базовая проверка
+./check_video.sh final.mp4
+
+# Строгий режим мастера + замер громкости (LUFS)
+TARGET_HEIGHT=1080 TARGET_FPS=25 LOUDNESS=1 ./check_video.sh master.mp4
+
+# Немой фоновый цикл для сайта
+REQUIRE_AUDIO=0 ./check_video.sh hero_loop.mp4</code></pre>
+      </div>
+    </section>
+
+    <section id="mistakes">
+      <h2>Частые ошибки и анти-паттерны</h2>
+      <div class="list-cols">
+        <div class="box">
+          <h3>В брифе</h3>
+          <ol>
+            <li><strong>Три главных сообщения сразу</strong> вместо одного ясного.</li>
+            <li><strong>Референсы без «почему»</strong> — непонятно, что именно нравится.</li>
+            <li><strong>Молчание о бюджете</strong> — концепции уходят мимо масштаба.</li>
+            <li><strong>Не назван утверждающий</strong> — круг согласований без конца.</li>
+            <li><strong>Дедлайн без согласований</strong> — съёмка неделя, апрувы месяц.</li>
+          </ol>
+        </div>
+        <div class="box">
+          <h3>На приёмке</h3>
+          <ul>
+            <li><strong>«Посмотрим всё сразу»</strong> — превиз нужно утверждать до смены.</li>
+            <li><strong>Приёмка в мессенджере</strong> вместо мастера на целевой площадке.</li>
+            <li><strong>Новая идея под видом правок</strong> после утверждённой раскадровки.</li>
+            <li><strong>Демо вместо кейса</strong> — нет доказательства работы с брендом.</li>
+            <li><strong>Нет прав на музыку и актёров</strong> — ролик нельзя выпускать.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026–2027 <a href="https://sqbr.ru/">SQBR</a> · Москва · лицензия MIT</span>
+    <span style="display:flex;gap:18px;flex-wrap:wrap">
+      <a href="https://sqbr.ru/">sqbr.ru</a>
+      <a href="https://sqbr.ru/blog/">Блог</a>
+      <a href="https://sqbr.ru/kp/">Питчи</a>
+      <a href="https://sqbr.ru/partners.html">Агентствам</a>
+      <a href="https://t.me/paul_makhnev">Telegram</a>
+      <a href="https://github.com/paulmakhnev/video-production-guide-ru">GitHub</a>
+    </span>
+  </footer>
+
+  <script>
+    document.getElementById('copy-cmd').addEventListener('click', function () {
+      const text = document.getElementById('cmd-text').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        this.textContent = 'Скопировано';
+        setTimeout(() => this.textContent = 'Копировать', 1600);
+      });
+    });
+  </script>
+</body>
+</html>
