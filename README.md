@@ -40,6 +40,16 @@
 | [`checklists/video-qc.md`](checklists/video-qc.md) | Чек-лист приёмки ролика перед сдачей (техника, звук, титры, права) |
 | [`scripts/check_video.sh`](scripts/check_video.sh) | Автопроверка видеофайла через `ffprobe` / `ffmpeg` |
 
+### Скиллы для AI-агентов (маркетинг, реклама, создание рекламного ролика)
+Готовые пакеты в формате `SKILL.md` для Claude Code, Codex, Cursor — не устанавливаются автоматически, берите нужную папку из [`skills/`](skills/README.md):
+
+| Скилл | Задача |
+| :--- | :--- |
+| [`skills/ad-video-brief`](skills/ad-video-brief/SKILL.md) | Маркетинговый бриф, хук первых 3 сек, раскадровка и вилка бюджета на рекламный ролик |
+| [`skills/audio-loudnorm`](skills/audio-loudnorm/SKILL.md) | 2-проходная нормализация громкости (`-14` веб / `-16` подкаст / `-23 LUFS` ТВ) |
+| [`skills/video-resize`](skills/video-resize/SKILL.md) | Ресайз и адаптация роликов под `9:16`, `16:9`, `4:5`, `1:1`, `21:9` (`crop` / `blur`) |
+| [`skills/ai-video-qc`](skills/ai-video-qc/SKILL.md) | Эвристический детектор технических признаков AI-видео + чек-лист визуальных артефактов |
+
 ### Справочники
 | Материал | Описание |
 | :--- | :--- |
