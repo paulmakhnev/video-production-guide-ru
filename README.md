@@ -1,7 +1,7 @@
 # Видеопродакшн, AI и диджитал в РФ — открытый справочник SQBR
 
 [![Web](https://img.shields.io/badge/Веб--витрина-GitHub%20Pages-ff4396.svg)](https://paulmakhnev.github.io/video-production-guide-ru/)
-[![Calculator](https://img.shields.io/badge/Калькулятор-Онлайн%20смета-ff4396.svg)](https://paulmakhnev.github.io/video-production-guide-ru/calculator.html)
+[![Calculator](https://img.shields.io/badge/Калькулятор-sqbr.ru-ff4396.svg)](https://sqbr.ru/calculator.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-222.svg)](LICENSE)
 [![Author: SQBR](https://img.shields.io/badge/Автор-SQBR-101010.svg)](https://sqbr.ru/)
 
@@ -13,7 +13,7 @@
 
 ## Быстрые инструменты
 
-- **[Онлайн-калькулятор сметы](https://paulmakhnev.github.io/video-production-guide-ru/calculator.html)** — расчёт вилки бюджета и сроков + экспорт в CSV для Excel
+- **[Онлайн-калькулятор сметы](https://sqbr.ru/calculator.html)** — расчёт бюджета по статьям (подготовка, съёмка, AI, пост, звук, права, налог) + экспорт в Excel/PDF и отправка в SQBR
 - **[Шаблон сметы `estimate.xlsx`](templates/estimate.xlsx)** — готовый Excel с живыми формулами по 4 блокам (препродакшн, продакшн, пост, права)
 - **[Скрипт проверки видео `check_video.sh`](scripts/check_video.sh)** — bash/`ffprobe`-утилита для сдачи и CI (`faststart`, кодек, fps, звук, `LUFS`)
 
